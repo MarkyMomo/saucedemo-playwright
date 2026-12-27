@@ -1,32 +1,31 @@
 import {test,expect} from '@playwright/test'
+import {LoginPage} from './pages/LoginPage'
 
 test('Add item to cart',async({page})=>{
-    await page.goto('https://saucedemo.com');
-    await page.getByPlaceholder('Username').fill('standard_user');
-    await page.getByPlaceholder('Password').fill('secret_sauce');
-    await page.getByRole('button',{name:'Login'}).click();
+    const loginpage = new LoginPage(page);
+    await loginpage.goto();
+    await loginpage.login('standard_user','secret_sauce');
 
     await page.getByRole('button', {name:'Add to cart'}).first().click();
     await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveText('1');
 });
 
 test('Remove item from cart',async({page})=>{
-    await page.goto('https://saucedemo.com');
-    await page.getByPlaceholder('Username').fill('standard_user');
-    await page.getByPlaceholder('Password').fill('secret_sauce');
-    await page.getByRole('button',{name:'Login'}).click();
+    const loginpage = new LoginPage(page);
+    await loginpage.goto();
+    await loginpage.login('standard_user','secret_sauce');
 
     await page.getByRole('button', {name:'Add to cart'}).first().click();
     await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveText('1');
+    await page.locator('[data-test="shopping-cart-link"]').click();
     await page.getByRole('button',{name:'Remove'}).first().click();
     await expect(page.locator('[data-test="shopping-cart-badge"]')).toBeHidden();
 });
 
 test('Check Item in the Cart',async({page})=>{
-    await page.goto('https://saucedemo.com');
-    await page.getByPlaceholder('Username').fill('standard_user');
-    await page.getByPlaceholder('Password').fill('secret_sauce');
-    await page.getByRole('button',{name:'Login'}).click();
+    const loginpage = new LoginPage(page);
+    await loginpage.goto();
+    await loginpage.login('standard_user','secret_sauce');
 
     await page.getByRole('button',{name:'Add to Cart'}).first().click();
     await page.locator('[data-test="shopping-cart-link"]').click();
