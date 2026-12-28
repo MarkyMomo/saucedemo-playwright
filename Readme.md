@@ -41,13 +41,13 @@ playwright.config.ts  Playwright settings
 I used a Page Object (`LoginPage`) so the login steps are written once and reused by every test, instead of being copied into each file.
 
 ## Known issue
-In WebKit, the First Name field on the checkout form is occasionally cleared right after it is filled, which makes the checkout test flaky after running the test on repeat for 20 times. I am still looking for a way to make the test stable.
+In WebKit, the First Name field on the checkout form is occasionally cleared right after it is filled, which makes the checkout test flaky.
 
 ## What I learned
 
-- After writing the test, I've learned on the locators that it matches the substring by default and would ignore the case sensitivity of it. In such even by missing the last letter of the variable that has been used it would still read the full variable as it contains its piece of the variable, such as using "Usernam" to use the variable "Username".
--  About debugging, it is very useful after running the test as it shows which line has the error, it also shows what error it got. One error that I deliberately done and had debugged was the expectation of having '2' instead of '1', after running the test it shows that the expectation was '2' but the icon was only displaying '1' which makes the debugging easier and understandble.
-- [One thing about test design, for example why the repeated login steps moved into a Page Object] The reason why the login steps was moved into a Page Object was so that the test cases would be cleaner, instead of having to repeatedly write the username and password placeholder and the website I can just call on the LoginPage to just insert just the credentials.
+- Locators: Playwright's text locators match substrings and ignore case by default. My test still passed with 'Usernam' instead of 'Username', so I learned to use exact: true when precision matters.
+-  Debugging: The error output shows the failing line and what it expected versus what it got. When I changed an expected badge count from '1' to '2', the report showed expected 2, received 1, which made the cause obvious.
+- Test design: I moved the repeated login steps into a LoginPage Page Object, so each test calls login(username, password) instead of repeating the same lines.
 
 ## Next steps
 
