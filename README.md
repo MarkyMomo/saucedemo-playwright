@@ -48,6 +48,7 @@ In WebKit, the First Name field on the checkout form is occasionally cleared rig
 - Locators: Playwright's text locators match substrings and ignore case by default. My test still passed with 'Usernam' instead of 'Username', so I learned to use exact: true when precision matters.
 -  Debugging: The error output shows the failing line and what it expected versus what it got. When I changed an expected badge count from '1' to '2', the report showed expected 2, received 1, which made the cause obvious.
 - Test design: I moved the repeated login steps into a LoginPage Page Object, so each test calls login(username, password) instead of repeating the same lines.
+- beforeEach: I used `test.beforeEach` to run shared setup, such as opening the login page, once before every test in a file. Each test now contains only the steps that are specific to it.
 
 ## Next steps
 
