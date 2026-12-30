@@ -19,3 +19,4 @@ test('Create a post', async({request})=>{
     })
     console.log(await response.text());
 });
+
